@@ -1,0 +1,8 @@
+- Repeat claims, busy providers, and multi-claim vehicles all have legitimate explanations (unlucky drivers, large clinics, fleet/shared vehicles, households sharing a car and a GP). Treat matches as risk signals requiring analyst review, not proof.
+- Count/amount thresholds in the templates are calibrated to the tiny sample dataset; production values must come from portfolio baselines or they will flood investigators with false positives.
+- The pair-matching ring query grows quadratically with claims per professional; bound it by date window or professional on dense data.
+- Entity resolution is a prerequisite in real data: the same person appearing as "John Doe" and "J. Doe" (or with different addresses) defeats claimant-level counting. The source model keys people by name only, which is unsafe at scale.
+- Not all claims involve vehicles or medical treatment; vehicle- and provider-centric queries only cover motor/injury lines.
+- Organised rings adapt — they rotate vehicles, clinics, and front claimants. Fixed patterns catch lazy rings; complement with GDS community detection for evolving ones.
+- GDS algorithms (Louvain, PageRank, WCC, Node2Vec) require the Graph Data Science plugin, which may be unavailable in some deployments.
+- Data sharing across insurers (where much ring activity would be visible) is constrained by competition and privacy rules; single-insurer graphs see only part of a ring.

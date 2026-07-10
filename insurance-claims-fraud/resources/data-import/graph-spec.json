@@ -1,0 +1,221 @@
+{
+  "version": "4.0.0",
+  "nodes": {
+    "n:0": {
+      "label": "Claimant",
+      "properties": {
+        "claimantId": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "claimantId_Claimant_key": { "type": "KEY", "label": "Claimant", "properties": ["claimantId"] }
+      }
+    },
+    "n:1": {
+      "label": "Claim",
+      "properties": {
+        "claimID": { "type": "STRING", "nullable": false, "unique": true },
+        "date": { "type": "ZONED DATETIME", "nullable": false },
+        "amountClaimed": { "type": "FLOAT", "nullable": false }
+      },
+      "constraints": {
+        "claimID_Claim_key": { "type": "KEY", "label": "Claim", "properties": ["claimID"] }
+      }
+    },
+    "n:2": {
+      "label": "MedicalProfessional",
+      "properties": {
+        "professionalId": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "professionalId_MedicalProfessional_key": { "type": "KEY", "label": "MedicalProfessional", "properties": ["professionalId"] }
+      }
+    },
+    "n:3": {
+      "label": "Vehicle",
+      "properties": {
+        "VIN": { "type": "STRING", "nullable": false, "unique": true }
+      },
+      "constraints": {
+        "VIN_Vehicle_key": { "type": "KEY", "label": "Vehicle", "properties": ["VIN"] }
+      }
+    }
+  },
+  "relationships": {
+    "r:0": {
+      "type": "HAS_CLAIM",
+      "from": { "node": "n:0" },
+      "to": { "node": "n:1" }
+    },
+    "r:1": {
+      "type": "TREATED_BY",
+      "from": { "node": "n:1" },
+      "to": { "node": "n:2" }
+    },
+    "r:2": {
+      "type": "OWNS",
+      "from": { "node": "n:0" },
+      "to": { "node": "n:3" }
+    },
+    "r:3": {
+      "type": "INVOLVED_IN",
+      "from": { "node": "n:3" },
+      "to": { "node": "n:1" }
+    },
+    "r:4": {
+      "type": "TREATS",
+      "from": { "node": "n:2" },
+      "to": { "node": "n:0" }
+    }
+  },
+  "mappings": [
+    {
+      "type": "node",
+      "node": "n:0",
+      "table": "claimants.csv",
+      "keys": ["claimantId"],
+      "properties": {
+        "claimantId": { "field": "claimantId" },
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:1",
+      "table": "claims.csv",
+      "keys": ["claimID"],
+      "properties": {
+        "claimID": { "field": "claimID" },
+        "date": { "field": "date" },
+        "amountClaimed": { "field": "amountClaimed" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:2",
+      "table": "medical_professionals.csv",
+      "keys": ["professionalId"],
+      "properties": {
+        "professionalId": { "field": "professionalId" },
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:3",
+      "table": "vehicles.csv",
+      "keys": ["VIN"],
+      "properties": {
+        "VIN": { "field": "VIN" }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:0",
+      "table": "claims.csv",
+      "from": {
+        "node": "n:0",
+        "properties": { "claimantId": { "field": "claimantId" } }
+      },
+      "to": {
+        "node": "n:1",
+        "properties": { "claimID": { "field": "claimID" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:1",
+      "table": "claims.csv",
+      "from": {
+        "node": "n:1",
+        "properties": { "claimID": { "field": "claimID" } }
+      },
+      "to": {
+        "node": "n:2",
+        "properties": { "professionalId": { "field": "professionalId" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:2",
+      "table": "vehicles.csv",
+      "from": {
+        "node": "n:0",
+        "properties": { "claimantId": { "field": "ownerClaimantId" } }
+      },
+      "to": {
+        "node": "n:3",
+        "properties": { "VIN": { "field": "VIN" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:3",
+      "table": "claims.csv",
+      "from": {
+        "node": "n:3",
+        "properties": { "VIN": { "field": "vehicleVIN" } }
+      },
+      "to": {
+        "node": "n:1",
+        "properties": { "claimID": { "field": "claimID" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:4",
+      "table": "claims.csv",
+      "from": {
+        "node": "n:2",
+        "properties": { "professionalId": { "field": "professionalId" } }
+      },
+      "to": {
+        "node": "n:0",
+        "properties": { "claimantId": { "field": "claimantId" } }
+      }
+    }
+  ],
+  "tables": {
+    "claimants.csv": {
+      "source": "local",
+      "fields": {
+        "claimantId": { "name": "claimantId", "type": "string" },
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "claims.csv": {
+      "source": "local",
+      "fields": {
+        "claimID": { "name": "claimID", "type": "string" },
+        "date": { "name": "date", "type": "string" },
+        "amountClaimed": { "name": "amountClaimed", "type": "string" },
+        "claimantId": { "name": "claimantId", "type": "string" },
+        "professionalId": { "name": "professionalId", "type": "string" },
+        "vehicleVIN": { "name": "vehicleVIN", "type": "string" }
+      }
+    },
+    "medical_professionals.csv": {
+      "source": "local",
+      "fields": {
+        "professionalId": { "name": "professionalId", "type": "string" },
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "vehicles.csv": {
+      "source": "local",
+      "fields": {
+        "VIN": { "name": "VIN", "type": "string" },
+        "ownerClaimantId": { "name": "ownerClaimantId", "type": "string" }
+      }
+    }
+  },
+  "display": {
+    "nodes": {
+      "n:0": { "x": -150, "y": 0 },
+      "n:1": { "x": 0, "y": -100 },
+      "n:2": { "x": 150, "y": -100 },
+      "n:3": { "x": 0, "y": 120 }
+    }
+  }
+}

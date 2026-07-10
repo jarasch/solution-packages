@@ -1,0 +1,97 @@
+// Demo seed for insurance-claims-fraud.
+// Reproduces exactly the graph created by importing the CSVs in resources/data-import/.
+// C001-C003 + Dr. Gregory Hale + VIN-10001/VIN-10002 form a seeded crash-for-cash ring;
+// C004-C008 are legitimate baseline claimants.
+
+// Claimants
+CREATE (c1:Claimant {claimantId: "C001", name: "John Doe"})
+CREATE (c2:Claimant {claimantId: "C002", name: "Sarah Mills"})
+CREATE (c3:Claimant {claimantId: "C003", name: "Ryan Cole"})
+CREATE (c4:Claimant {claimantId: "C004", name: "Emma Wright"})
+CREATE (c5:Claimant {claimantId: "C005", name: "Michael Chen"})
+CREATE (c6:Claimant {claimantId: "C006", name: "Olivia Grant"})
+CREATE (c7:Claimant {claimantId: "C007", name: "David Osei"})
+CREATE (c8:Claimant {claimantId: "C008", name: "Priya Sharma"})
+
+// Medical professionals
+CREATE (m1:MedicalProfessional {professionalId: "P001", name: "Dr. Gregory Hale"})
+CREATE (m2:MedicalProfessional {professionalId: "P002", name: "Dr. Alice Wong"})
+CREATE (m3:MedicalProfessional {professionalId: "P003", name: "Dr. James Okafor"})
+CREATE (m4:MedicalProfessional {professionalId: "P004", name: "Dr. Laura Bennett"})
+
+// Vehicles and ownership
+CREATE (v1:Vehicle {VIN: "VIN-10001"})
+CREATE (v2:Vehicle {VIN: "VIN-10002"})
+CREATE (v3:Vehicle {VIN: "VIN-10003"})
+CREATE (v4:Vehicle {VIN: "VIN-10004"})
+CREATE (v5:Vehicle {VIN: "VIN-10005"})
+CREATE (v6:Vehicle {VIN: "VIN-10006"})
+CREATE (v7:Vehicle {VIN: "VIN-10007"})
+CREATE (v8:Vehicle {VIN: "VIN-10008"})
+CREATE (c1)-[:OWNS]->(v1)
+CREATE (c2)-[:OWNS]->(v2)
+CREATE (c3)-[:OWNS]->(v3)
+CREATE (c4)-[:OWNS]->(v4)
+CREATE (c5)-[:OWNS]->(v5)
+CREATE (c6)-[:OWNS]->(v6)
+CREATE (c7)-[:OWNS]->(v7)
+CREATE (c8)-[:OWNS]->(v8)
+
+// Ring claims — all treated by Dr. Gregory Hale, vehicles reused across claimants
+CREATE (cl1:Claim {claimID: "CL1001", date: datetime("2025-01-05T09:15:00Z"), amountClaimed: 8500.00})
+CREATE (cl2:Claim {claimID: "CL1002", date: datetime("2025-01-19T14:30:00Z"), amountClaimed: 9200.00})
+CREATE (cl3:Claim {claimID: "CL1003", date: datetime("2025-02-02T11:00:00Z"), amountClaimed: 7800.00})
+CREATE (cl4:Claim {claimID: "CL1004", date: datetime("2025-02-16T16:45:00Z"), amountClaimed: 11000.00})
+CREATE (cl5:Claim {claimID: "CL1005", date: datetime("2025-03-01T10:20:00Z"), amountClaimed: 9600.00})
+CREATE (cl6:Claim {claimID: "CL1006", date: datetime("2025-03-12T13:05:00Z"), amountClaimed: 10400.00})
+CREATE (c1)-[:HAS_CLAIM]->(cl1)
+CREATE (c2)-[:HAS_CLAIM]->(cl2)
+CREATE (c3)-[:HAS_CLAIM]->(cl3)
+CREATE (c1)-[:HAS_CLAIM]->(cl4)
+CREATE (c2)-[:HAS_CLAIM]->(cl5)
+CREATE (c3)-[:HAS_CLAIM]->(cl6)
+CREATE (cl1)-[:TREATED_BY]->(m1)
+CREATE (cl2)-[:TREATED_BY]->(m1)
+CREATE (cl3)-[:TREATED_BY]->(m1)
+CREATE (cl4)-[:TREATED_BY]->(m1)
+CREATE (cl5)-[:TREATED_BY]->(m1)
+CREATE (cl6)-[:TREATED_BY]->(m1)
+CREATE (v1)-[:INVOLVED_IN]->(cl1)
+CREATE (v1)-[:INVOLVED_IN]->(cl2)
+CREATE (v1)-[:INVOLVED_IN]->(cl3)
+CREATE (v2)-[:INVOLVED_IN]->(cl4)
+CREATE (v3)-[:INVOLVED_IN]->(cl5)
+CREATE (v2)-[:INVOLVED_IN]->(cl6)
+
+// Legitimate baseline claims
+CREATE (cl7:Claim {claimID: "CL2001", date: datetime("2025-01-08T09:00:00Z"), amountClaimed: 1200.00})
+CREATE (cl8:Claim {claimID: "CL2002", date: datetime("2025-02-11T15:40:00Z"), amountClaimed: 2300.00})
+CREATE (cl9:Claim {claimID: "CL2003", date: datetime("2025-03-05T08:50:00Z"), amountClaimed: 950.00})
+CREATE (cl10:Claim {claimID: "CL2004", date: datetime("2025-04-02T12:10:00Z"), amountClaimed: 3100.00})
+CREATE (cl11:Claim {claimID: "CL2005", date: datetime("2025-04-20T17:25:00Z"), amountClaimed: 1750.00})
+CREATE (c4)-[:HAS_CLAIM]->(cl7)
+CREATE (c5)-[:HAS_CLAIM]->(cl8)
+CREATE (c6)-[:HAS_CLAIM]->(cl9)
+CREATE (c7)-[:HAS_CLAIM]->(cl10)
+CREATE (c8)-[:HAS_CLAIM]->(cl11)
+CREATE (cl7)-[:TREATED_BY]->(m2)
+CREATE (cl8)-[:TREATED_BY]->(m3)
+CREATE (cl9)-[:TREATED_BY]->(m4)
+CREATE (cl10)-[:TREATED_BY]->(m2)
+CREATE (cl11)-[:TREATED_BY]->(m3)
+CREATE (v4)-[:INVOLVED_IN]->(cl7)
+CREATE (v5)-[:INVOLVED_IN]->(cl8)
+CREATE (v6)-[:INVOLVED_IN]->(cl9)
+CREATE (v7)-[:INVOLVED_IN]->(cl10)
+CREATE (v8)-[:INVOLVED_IN]->(cl11)
+
+// TREATS — one relationship per distinct (professional, claimant) pair,
+// matching the deduplicated result of the CSV import mapping
+CREATE (m1)-[:TREATS]->(c1)
+CREATE (m1)-[:TREATS]->(c2)
+CREATE (m1)-[:TREATS]->(c3)
+CREATE (m2)-[:TREATS]->(c4)
+CREATE (m2)-[:TREATS]->(c7)
+CREATE (m3)-[:TREATS]->(c5)
+CREATE (m3)-[:TREATS]->(c8)
+CREATE (m4)-[:TREATS]->(c6);

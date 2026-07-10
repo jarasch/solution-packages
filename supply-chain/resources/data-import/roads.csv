@@ -1,0 +1,26 @@
+from_name,to_name,distance_km,speed_limit_kph
+Paris,CS1,10.0,50
+Paris,Lyon,460.0,110
+Lyon,CS2,15.0,60
+Lyon,Marseille,310.0,110
+Marseille,CS3,12.0,50
+Marseille,Nice,190.0,100
+Bordeaux,CS4,8.0,50
+Bordeaux,Nantes,320.0,110
+Strasbourg,CS5,10.0,60
+Strasbourg,Reims,370.0,110
+Lille,CS6,7.0,50
+Lille,Paris,220.0,110
+Toulouse,CS7,9.0,50
+Toulouse,Montpellier,340.0,110
+Nice,CS8,11.0,60
+Nice,Marseille,190.0,100
+Nantes,CS9,6.0,50
+Nantes,Rennes,110.0,100
+Montpellier,CS10,13.0,60
+Montpellier,Toulouse,340.0,110
+Rennes,Le Havre,250.0,110
+Reims,Paris,140.0,100
+Grenoble,Lyon,100.0,100
+Dijon,Strasbourg,300.0,110
+Le Havre,Lille,230.0,110

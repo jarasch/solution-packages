@@ -1,0 +1,6 @@
+- Stateful path expansion can be expensive on dense networks; use detour ratio and hop bounds.
+- Cypher 25 features are unavailable on older Neo4j versions; confirm version before recommending templates.
+- Hourly speed arrays are simplified in demo data; production models need live traffic feeds.
+- Charging station availability and queue times are not modeled in the baseline graph.
+- Optimal routes depend on accurate efficiency and battery telemetry per vehicle.
+- Treat computed routes as planning inputs requiring operational validation before dispatch.

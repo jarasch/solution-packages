@@ -1,0 +1,4 @@
+id,battery_capacity_kwh,efficiency_kwh_per_km,current_soc_percent
+Car0,56,0.19,39
+Car1,100,0.1,75
+Car2,100,0.07,50

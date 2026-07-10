@@ -1,0 +1,26 @@
+name,lat,lon,kind,power_kw
+Paris,48.8566,2.3522,City,
+Lyon,45.7640,4.8357,City,
+Marseille,43.2965,5.3698,City,
+Bordeaux,44.8378,-0.5792,City,
+Strasbourg,48.5734,7.7521,City,
+Lille,50.6292,3.0573,City,
+Toulouse,43.6047,1.4442,City,
+Nice,43.7102,7.2620,City,
+Nantes,47.2184,-1.5536,City,
+Montpellier,43.6108,3.8767,City,
+Rennes,48.1173,-1.6778,City,
+Reims,49.2583,4.0317,City,
+Grenoble,45.1885,5.7245,City,
+Dijon,47.3220,5.0415,City,
+Le Havre,49.4938,0.1079,City,
+CS1,48.7566,2.4522,ChargingStation,150
+CS2,45.8640,4.7357,ChargingStation,200
+CS3,43.3965,5.4698,ChargingStation,350
+CS4,44.7378,-0.4792,ChargingStation,100
+CS5,48.4734,7.8521,ChargingStation,250
+CS6,50.5292,3.1573,ChargingStation,150
+CS7,43.5047,1.5442,ChargingStation,200
+CS8,43.6102,7.3620,ChargingStation,300
+CS9,47.1184,-1.4536,ChargingStation,120
+CS10,43.5108,3.9767,ChargingStation,180

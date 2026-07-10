@@ -1,0 +1,23 @@
+# Supply chains
+
+Model and analyze end-to-end supply chain dependencies to trace disruption impact across suppliers, parts, and products.
+
+## Overview
+
+Supply chain disruption is a growing challenge that costs organizations billions of dollars each year through delays, shortages, compliance failures, and lost revenue. Traditional supply chain systems are fragmented across ERPs, logistics platforms, supplier portals, and spreadsheets, making it difficult to understand end-to-end dependencies or quickly assess risk.
+
+With relational databases, answering even simple questions—such as "Which finished products are affected if this supplier fails?"—requires complex joins across siloed tables. As supply chains scale in size and complexity, these queries become increasingly brittle, slow, and difficult to maintain.
+
+Neo4j enables a graph-native approach to supply chain visibility and resilience. By modeling suppliers, parts, products, facilities, and shipments as connected entities, organizations can rapidly trace dependencies, identify hidden bottlenecks, and analyze the downstream impact of disruptions. Graph algorithms make it possible to uncover critical paths, concentration risk, alternative sourcing options, and systemic vulnerabilities—delivering faster, more accurate insights for operational and strategic decision-making.
+
+![Supply chain graph model](https://neo4j.github.io/console-guides/supplychain-graph-guide/supplychain-overview.jpg)
+
+## Next steps
+
+Now that you have seen how Neo4j can be used to model and analyze end-to-end supply chains, you may want to explore further.
+
+- Load your own data into the same graph data model and run the same queries from this demo. Load the [dump](https://github.com/neo4j-product-examples/demo-supply_chain/tree/main/dump) to your AuraDB instance.
+- Explore additional supply chain risk patterns:
+  - Production dependencies on single suppliers or critical components
+  - Bottlenecks or delays across high-risk routes, regions, or facilities
+- [Read more](https://neo4j.com/use-cases/supply-chain-management) about why Neo4j is a great database on which to optimize supply chain networks

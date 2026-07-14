@@ -1,0 +1,18 @@
+code,description,encounterId
+59621000,Hypertension,512815bc-0b5c-bac3-ec59-9eb9fc945312
+53741008,Coronary Heart Disease,512815bc-0b5c-bac3-ec59-9eb9fc945312
+267036007,Dyspnea (finding),4a9868aa-438d-9ae2-a851-2540aa1e2a46
+49727002,Cough (finding),4a9868aa-438d-9ae2-a851-2540aa1e2a46
+59621000,Hypertension,07e59e0d-234f-b146-6ca8-d8a5bb40c14e
+59621000,Hypertension,cc137161-cab1-a6d0-07a6-911a314d9618
+44054006,Diabetes mellitus type 2 (disorder),cc137161-cab1-a6d0-07a6-911a314d9618
+59621000,Hypertension,df0ab436-9a60-56ba-70f1-093792b5562c
+44054006,Diabetes mellitus type 2 (disorder),df0ab436-9a60-56ba-70f1-093792b5562c
+59621000,Hypertension,8aed0187-dffc-cb9c-8359-f2632342b60d
+44054006,Diabetes mellitus type 2 (disorder),8aed0187-dffc-cb9c-8359-f2632342b60d
+44054006,Diabetes mellitus type 2 (disorder),fe6f633d-38de-de9f-b244-b6135d2e561a
+59621000,Hypertension,fe6f633d-38de-de9f-b244-b6135d2e561a
+302870006,Hypertriglyceridemia (disorder),9ef4b7c2-36d2-a2e2-485d-f08770ffb9a7
+237602007,Metabolic syndrome X (disorder),9ef4b7c2-36d2-a2e2-485d-f08770ffb9a7
+230265002,Familial Alzheimer's disease of early onset (disorder),ab0b3cfd-a7da-28bc-7840-47d9c6f2aeac
+59621000,Hypertension,ab0b3cfd-a7da-28bc-7840-47d9c6f2aeac

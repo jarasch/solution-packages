@@ -1,0 +1,28 @@
+id,encounterId,code,description,value,units
+obs-512815bc-001,512815bc-0b5c-bac3-ec59-9eb9fc945312,8480-6,Systolic Blood Pressure,148,mm[Hg]
+obs-512815bc-002,512815bc-0b5c-bac3-ec59-9eb9fc945312,8462-4,Diastolic Blood Pressure,92,mm[Hg]
+obs-512815bc-003,512815bc-0b5c-bac3-ec59-9eb9fc945312,29463-7,Body Weight,81.2,kg
+obs-4a9868aa-001,4a9868aa-438d-9ae2-a851-2540aa1e2a46,8480-6,Systolic Blood Pressure,164,mm[Hg]
+obs-4a9868aa-002,4a9868aa-438d-9ae2-a851-2540aa1e2a46,8462-4,Diastolic Blood Pressure,102,mm[Hg]
+obs-4a9868aa-003,4a9868aa-438d-9ae2-a851-2540aa1e2a46,29463-7,Body Weight,77.7,kg
+obs-07e59e0d-001,07e59e0d-234f-b146-6ca8-d8a5bb40c14e,8480-6,Systolic Blood Pressure,151,mm[Hg]
+obs-07e59e0d-002,07e59e0d-234f-b146-6ca8-d8a5bb40c14e,8462-4,Diastolic Blood Pressure,119,mm[Hg]
+obs-07e59e0d-003,07e59e0d-234f-b146-6ca8-d8a5bb40c14e,29463-7,Body Weight,77.7,kg
+obs-cc137161-001,cc137161-cab1-a6d0-07a6-911a314d9618,8480-6,Systolic Blood Pressure,114,mm[Hg]
+obs-cc137161-002,cc137161-cab1-a6d0-07a6-911a314d9618,8462-4,Diastolic Blood Pressure,81,mm[Hg]
+obs-cc137161-003,cc137161-cab1-a6d0-07a6-911a314d9618,29463-7,Body Weight,93.0,kg
+obs-df0ab436-001,df0ab436-9a60-56ba-70f1-093792b5562c,8480-6,Systolic Blood Pressure,111,mm[Hg]
+obs-df0ab436-002,df0ab436-9a60-56ba-70f1-093792b5562c,8462-4,Diastolic Blood Pressure,81,mm[Hg]
+obs-df0ab436-003,df0ab436-9a60-56ba-70f1-093792b5562c,29463-7,Body Weight,93.0,kg
+obs-8aed0187-001,8aed0187-dffc-cb9c-8359-f2632342b60d,8480-6,Systolic Blood Pressure,126,mm[Hg]
+obs-8aed0187-002,8aed0187-dffc-cb9c-8359-f2632342b60d,8462-4,Diastolic Blood Pressure,86,mm[Hg]
+obs-8aed0187-003,8aed0187-dffc-cb9c-8359-f2632342b60d,29463-7,Body Weight,93.0,kg
+obs-fe6f633d-001,fe6f633d-38de-de9f-b244-b6135d2e561a,8480-6,Systolic Blood Pressure,162,mm[Hg]
+obs-fe6f633d-002,fe6f633d-38de-de9f-b244-b6135d2e561a,8462-4,Diastolic Blood Pressure,99,mm[Hg]
+obs-fe6f633d-003,fe6f633d-38de-de9f-b244-b6135d2e561a,29463-7,Body Weight,67.5,kg
+obs-9ef4b7c2-001,9ef4b7c2-36d2-a2e2-485d-f08770ffb9a7,8480-6,Systolic Blood Pressure,143,mm[Hg]
+obs-9ef4b7c2-002,9ef4b7c2-36d2-a2e2-485d-f08770ffb9a7,8462-4,Diastolic Blood Pressure,94,mm[Hg]
+obs-9ef4b7c2-003,9ef4b7c2-36d2-a2e2-485d-f08770ffb9a7,29463-7,Body Weight,69.3,kg
+obs-ab0b3cfd-001,ab0b3cfd-a7da-28bc-7840-47d9c6f2aeac,8480-6,Systolic Blood Pressure,198,mm[Hg]
+obs-ab0b3cfd-002,ab0b3cfd-a7da-28bc-7840-47d9c6f2aeac,8462-4,Diastolic Blood Pressure,109,mm[Hg]
+obs-ab0b3cfd-003,ab0b3cfd-a7da-28bc-7840-47d9c6f2aeac,29463-7,Body Weight,71.1,kg

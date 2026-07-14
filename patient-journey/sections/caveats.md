@@ -1,0 +1,8 @@
+- The demo data is derived from Synthea, a synthetic patient generator. It does not represent real patients and should not be used for clinical decision-making.
+- `NEXT` chain traversal requires encounters to have been linked in chronological order at import time. If encounters were not ordered before import, `NEXT` chains will not reflect the true care sequence.
+- Comorbidity queries rely on `Condition` and `Drug` nodes being shared across patients (identified by standardised code). If source data uses local codes rather than SNOMED CT or RxNorm, conditions will not merge correctly and cross-patient queries will return misleading results.
+- `Speciality` is a shared node identified by name. If source data uses inconsistent speciality naming (e.g. "GP" vs "General Practice" vs "Primary Care"), providers will link to multiple disconnected `Speciality` nodes.
+- Population-scale comorbidity queries (all patients with a given condition) can be expensive on large graphs; add `LIMIT` and consider GDS projections for production analytics.
+- The `Observation.value` field stores values as strings in the import model to accommodate mixed types (numeric vitals and coded survey responses). Cast to float for numeric comparisons: `toFloat(o.value)`.
+- A patient's complete medical history is not fully represented by linked encounters alone — conditions diagnosed before the observation window, or at facilities not included in the data, will not appear.
+- Treat comorbidity associations as statistical correlations within the data, not causal relationships.

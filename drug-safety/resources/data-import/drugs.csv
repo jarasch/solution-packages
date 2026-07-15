@@ -1,0 +1,16 @@
+name,activeIngredient,isValidatedTradeNameUsed
+Ibuprofen,Ibuprofen,false
+Aspirin,Acetylsalicylic acid,false
+Amoxicillin,Amoxicillin,false
+Glucophage,Metformin hydrochloride,true
+Zestril,Lisinopril,true
+Lipitor,Atorvastatin calcium,true
+Synthroid,Levothyroxine sodium,true
+Lopressor,Metoprolol tartrate,true
+Coumadin,Warfarin sodium,true
+Prilosec,Omeprazole,true
+Zoloft,Sertraline hydrochloride,true
+Prednisone,Prednisone,false
+Humira,Adalimumab,true
+Lantus,Insulin glargine,true
+Plavix,Clopidogrel bisulfate,true

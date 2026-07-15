@@ -1,0 +1,31 @@
+caseId,caseVersion,sex,ageInYears,ageUnit,weight,weightUnit,reportCode,reporterOccupation,reporterCountry,occurrenceCountry,isEsubmission,isInitialReport,eventDate,outcomeCode,manufacturerName
+10001,1,F,45,YR,68.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-01-15,HO,Pfizer Inc.
+10002,1,F,52,YR,72.5,KG,EXP,Healthcare Professional,US,US,true,true,2024-02-03,HO,AstraZeneca
+10003,1,F,38,YR,61.0,KG,EXP,Consumer,GB,GB,true,false,2024-02-18,DS,Johnson & Johnson
+10004,1,F,60,YR,78.0,KG,EXP,Healthcare Professional,DE,DE,false,true,2024-03-05,HO,Novartis AG
+10005,1,F,41,YR,65.2,KG,EXP,Healthcare Professional,FR,FR,true,true,2024-03-22,OT,Roche Holding AG
+10006,1,F,55,YR,80.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-04-10,LT,GlaxoSmithKline plc
+10007,1,F,48,YR,58.5,KG,EXP,Consumer,CA,CA,true,true,2024-04-28,HO,Merck & Co.
+10008,1,F,33,YR,62.0,KG,EXP,Healthcare Professional,AU,AU,false,true,2024-05-14,OT,Abbott Laboratories
+10009,1,F,57,YR,75.0,KG,EXP,Healthcare Professional,IT,IT,true,true,2024-06-01,HO,Bristol-Myers Squibb
+10010,1,F,43,YR,69.0,KG,EXP,Healthcare Professional,JP,JP,false,true,2024-06-17,DS,Sanofi S.A.
+10011,1,M,50,YR,85.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-01-22,LT,Pfizer Inc.
+10012,1,M,44,YR,90.5,KG,EXP,Healthcare Professional,US,US,true,true,2024-02-10,HO,AstraZeneca
+10013,1,M,62,YR,78.0,KG,EXP,Consumer,GB,GB,false,true,2024-03-01,DE,Johnson & Johnson
+10014,1,M,35,YR,82.0,KG,EXP,Healthcare Professional,DE,DE,true,true,2024-04-05,HO,Novartis AG
+10015,1,M,58,YR,95.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-05-20,LT,Roche Holding AG
+10016,1,M,47,YR,88.0,KG,EXP,Healthcare Professional,FR,FR,true,true,2024-07-03,HO,Merck & Co.
+10017,1,M,39,YR,76.5,KG,EXP,Consumer,CA,CA,false,false,2024-07-19,OT,GlaxoSmithKline plc
+10018,1,M,53,YR,91.0,KG,EXP,Healthcare Professional,AU,AU,true,true,2024-08-05,LT,Abbott Laboratories
+10019,1,F,72,YR,60.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-01-30,HO,Bristol-Myers Squibb
+10020,1,F,80,YR,55.0,KG,EXP,Healthcare Professional,US,US,true,true,2024-03-15,DE,Sanofi S.A.
+10021,1,F,68,YR,63.0,KG,EXP,Healthcare Professional,GB,GB,false,true,2024-05-09,HO,Pfizer Inc.
+10022,1,M,75,YR,73.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-04-22,LT,AstraZeneca
+10023,1,M,82,YR,70.0,KG,EXP,Healthcare Professional,DE,DE,true,false,2024-06-28,DE,Novartis AG
+10024,1,F,7,YR,22.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-02-25,HO,Johnson & Johnson
+10025,1,M,9,YR,28.5,KG,EXP,Healthcare Professional,US,US,true,true,2024-03-10,HO,Roche Holding AG
+10026,1,F,15,YR,52.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-05-02,DS,Merck & Co.
+10027,1,M,17,YR,65.0,KG,EXP,Healthcare Professional,GB,GB,true,true,2024-06-14,HO,GlaxoSmithKline plc
+10028,1,F,1,YR,9.5,KG,EXP,Healthcare Professional,US,US,false,true,2024-07-08,HO,Abbott Laboratories
+10029,1,M,2,YR,12.0,KG,EXP,Healthcare Professional,CA,CA,true,true,2024-08-12,HO,Bristol-Myers Squibb
+10030,1,M,42,YR,83.0,KG,EXP,Healthcare Professional,US,US,false,true,2024-09-01,OT,Sanofi S.A.

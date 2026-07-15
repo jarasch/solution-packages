@@ -1,0 +1,294 @@
+{
+  "version": "4.0.0",
+  "nodes": {
+    "n:0": {
+      "label": "Outcome",
+      "properties": {
+        "code": { "type": "STRING", "nullable": false, "unique": true },
+        "description": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "code_Outcome_key": { "type": "KEY", "label": "Outcome", "properties": ["code"] }
+      }
+    },
+    "n:1": {
+      "label": "Manufacturer",
+      "properties": {
+        "name": { "type": "STRING", "nullable": false, "unique": true }
+      },
+      "constraints": {
+        "name_Manufacturer_key": { "type": "KEY", "label": "Manufacturer", "properties": ["name"] }
+      }
+    },
+    "n:2": {
+      "label": "Drug",
+      "properties": {
+        "name": { "type": "STRING", "nullable": false, "unique": true },
+        "activeIngredient": { "type": "STRING", "nullable": false },
+        "isValidatedTradeNameUsed": { "type": "BOOLEAN", "nullable": false }
+      },
+      "constraints": {
+        "name_Drug_key": { "type": "KEY", "label": "Drug", "properties": ["name"] }
+      }
+    },
+    "n:3": {
+      "label": "MedDraTerm",
+      "properties": {
+        "name": { "type": "STRING", "nullable": false, "unique": true }
+      },
+      "constraints": {
+        "name_MedDraTerm_key": { "type": "KEY", "label": "MedDraTerm", "properties": ["name"] }
+      }
+    },
+    "n:4": {
+      "label": "Case",
+      "properties": {
+        "caseId": { "type": "INTEGER", "nullable": false, "unique": true },
+        "caseVersion": { "type": "INTEGER", "nullable": false },
+        "sex": { "type": "STRING", "nullable": true },
+        "ageInYears": { "type": "INTEGER", "nullable": true },
+        "ageUnit": { "type": "STRING", "nullable": true },
+        "weight": { "type": "FLOAT", "nullable": true },
+        "weightUnit": { "type": "STRING", "nullable": true },
+        "reportCode": { "type": "STRING", "nullable": true },
+        "reporterOccupation": { "type": "STRING", "nullable": true },
+        "reporterCountry": { "type": "STRING", "nullable": true },
+        "occurrenceCountry": { "type": "STRING", "nullable": true },
+        "isEsubmission": { "type": "BOOLEAN", "nullable": true },
+        "isInitialReport": { "type": "BOOLEAN", "nullable": true },
+        "eventDate": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "caseId_Case_key": { "type": "KEY", "label": "Case", "properties": ["caseId"] }
+      }
+    },
+    "n:5": {
+      "label": "DrugCase",
+      "properties": {
+        "primaryId": { "type": "INTEGER", "nullable": false },
+        "drugSeq": { "type": "INTEGER", "nullable": false },
+        "name": { "type": "STRING", "nullable": false },
+        "routeOfAdministration": { "type": "STRING", "nullable": true },
+        "doseAmount": { "type": "STRING", "nullable": true },
+        "doseUnit": { "type": "STRING", "nullable": true },
+        "doseFrequency": { "type": "STRING", "nullable": true },
+        "doseForm": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "primaryId_drugSeq_DrugCase_key": { "type": "KEY", "label": "DrugCase", "properties": ["primaryId", "drugSeq"] }
+      }
+    }
+  },
+  "relationships": {
+    "r:0": {
+      "type": "CONCERNS_DRUG",
+      "from": { "node": "n:5" },
+      "to": { "node": "n:2" }
+    },
+    "r:1": {
+      "type": "HAS_OUTCOME",
+      "from": { "node": "n:4" },
+      "to": { "node": "n:0" }
+    },
+    "r:2": {
+      "type": "REPORTED_BY",
+      "from": { "node": "n:4" },
+      "to": { "node": "n:1" }
+    }
+  },
+  "mappings": [
+    {
+      "type": "node",
+      "node": "n:0",
+      "table": "outcomes.csv",
+      "keys": ["code"],
+      "properties": {
+        "code": { "field": "code" },
+        "description": { "field": "description" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:1",
+      "table": "manufacturers.csv",
+      "keys": ["name"],
+      "properties": {
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:2",
+      "table": "drugs.csv",
+      "keys": ["name"],
+      "properties": {
+        "name": { "field": "name" },
+        "activeIngredient": { "field": "activeIngredient" },
+        "isValidatedTradeNameUsed": { "field": "isValidatedTradeNameUsed" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:3",
+      "table": "meddra_terms.csv",
+      "keys": ["name"],
+      "properties": {
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:4",
+      "table": "cases.csv",
+      "keys": ["caseId"],
+      "properties": {
+        "caseId": { "field": "caseId" },
+        "caseVersion": { "field": "caseVersion" },
+        "sex": { "field": "sex" },
+        "ageInYears": { "field": "ageInYears" },
+        "ageUnit": { "field": "ageUnit" },
+        "weight": { "field": "weight" },
+        "weightUnit": { "field": "weightUnit" },
+        "reportCode": { "field": "reportCode" },
+        "reporterOccupation": { "field": "reporterOccupation" },
+        "reporterCountry": { "field": "reporterCountry" },
+        "occurrenceCountry": { "field": "occurrenceCountry" },
+        "isEsubmission": { "field": "isEsubmission" },
+        "isInitialReport": { "field": "isInitialReport" },
+        "eventDate": { "field": "eventDate" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:5",
+      "table": "drug_cases.csv",
+      "keys": ["primaryId", "drugSeq"],
+      "properties": {
+        "primaryId": { "field": "primaryId" },
+        "drugSeq": { "field": "drugSeq" },
+        "name": { "field": "name" },
+        "routeOfAdministration": { "field": "routeOfAdministration" },
+        "doseAmount": { "field": "doseAmount" },
+        "doseUnit": { "field": "doseUnit" },
+        "doseFrequency": { "field": "doseFrequency" },
+        "doseForm": { "field": "doseForm" }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:0",
+      "table": "drug_cases.csv",
+      "from": {
+        "node": "n:5",
+        "properties": {
+          "primaryId": { "field": "primaryId" },
+          "drugSeq": { "field": "drugSeq" }
+        }
+      },
+      "to": {
+        "node": "n:2",
+        "properties": { "name": { "field": "drugName" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:1",
+      "table": "cases.csv",
+      "from": {
+        "node": "n:4",
+        "properties": { "caseId": { "field": "caseId" } }
+      },
+      "to": {
+        "node": "n:0",
+        "properties": { "code": { "field": "outcomeCode" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:2",
+      "table": "cases.csv",
+      "from": {
+        "node": "n:4",
+        "properties": { "caseId": { "field": "caseId" } }
+      },
+      "to": {
+        "node": "n:1",
+        "properties": { "name": { "field": "manufacturerName" } }
+      }
+    }
+  ],
+  "tables": {
+    "outcomes.csv": {
+      "source": "local",
+      "fields": {
+        "code": { "name": "code", "type": "string" },
+        "description": { "name": "description", "type": "string" }
+      }
+    },
+    "manufacturers.csv": {
+      "source": "local",
+      "fields": {
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "drugs.csv": {
+      "source": "local",
+      "fields": {
+        "name": { "name": "name", "type": "string" },
+        "activeIngredient": { "name": "activeIngredient", "type": "string" },
+        "isValidatedTradeNameUsed": { "name": "isValidatedTradeNameUsed", "type": "string" }
+      }
+    },
+    "meddra_terms.csv": {
+      "source": "local",
+      "fields": {
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "cases.csv": {
+      "source": "local",
+      "fields": {
+        "caseId": { "name": "caseId", "type": "string" },
+        "caseVersion": { "name": "caseVersion", "type": "string" },
+        "sex": { "name": "sex", "type": "string" },
+        "ageInYears": { "name": "ageInYears", "type": "string" },
+        "ageUnit": { "name": "ageUnit", "type": "string" },
+        "weight": { "name": "weight", "type": "string" },
+        "weightUnit": { "name": "weightUnit", "type": "string" },
+        "reportCode": { "name": "reportCode", "type": "string" },
+        "reporterOccupation": { "name": "reporterOccupation", "type": "string" },
+        "reporterCountry": { "name": "reporterCountry", "type": "string" },
+        "occurrenceCountry": { "name": "occurrenceCountry", "type": "string" },
+        "isEsubmission": { "name": "isEsubmission", "type": "string" },
+        "isInitialReport": { "name": "isInitialReport", "type": "string" },
+        "eventDate": { "name": "eventDate", "type": "string" },
+        "outcomeCode": { "name": "outcomeCode", "type": "string" },
+        "manufacturerName": { "name": "manufacturerName", "type": "string" }
+      }
+    },
+    "drug_cases.csv": {
+      "source": "local",
+      "fields": {
+        "primaryId": { "name": "primaryId", "type": "string" },
+        "drugSeq": { "name": "drugSeq", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "routeOfAdministration": { "name": "routeOfAdministration", "type": "string" },
+        "doseAmount": { "name": "doseAmount", "type": "string" },
+        "doseUnit": { "name": "doseUnit", "type": "string" },
+        "doseFrequency": { "name": "doseFrequency", "type": "string" },
+        "doseForm": { "name": "doseForm", "type": "string" },
+        "drugName": { "name": "drugName", "type": "string" }
+      }
+    }
+  },
+  "display": {
+    "nodes": {
+      "n:0": { "x":  300, "y": -200 },
+      "n:1": { "x":  300, "y":  200 },
+      "n:2": { "x": -300, "y":    0 },
+      "n:3": { "x":    0, "y":  300 },
+      "n:4": { "x":    0, "y":    0 },
+      "n:5": { "x": -150, "y":    0 }
+    }
+  }
+}

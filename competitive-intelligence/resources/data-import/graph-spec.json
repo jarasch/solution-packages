@@ -1,0 +1,344 @@
+{
+  "version": "4.0.0",
+  "nodes": {
+    "n:0": {
+      "label": "Company",
+      "properties": {
+        "id": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false },
+        "country": { "type": "STRING", "nullable": false },
+        "market_cap": { "type": "INTEGER", "nullable": true },
+        "focus": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "id_Company_key": { "type": "KEY", "label": "Company", "properties": ["id"] }
+      }
+    },
+    "n:1": {
+      "label": "Drug",
+      "properties": {
+        "id": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false },
+        "mechanism": { "type": "STRING", "nullable": true },
+        "administration": { "type": "STRING", "nullable": true },
+        "status": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "id_Drug_key": { "type": "KEY", "label": "Drug", "properties": ["id"] }
+      }
+    },
+    "n:2": {
+      "label": "ClinicalTrial",
+      "properties": {
+        "nct_id": { "type": "STRING", "nullable": false, "unique": true },
+        "title": { "type": "STRING", "nullable": false },
+        "status": { "type": "STRING", "nullable": false },
+        "start_date": { "type": "DATE", "nullable": true },
+        "enrollment": { "type": "INTEGER", "nullable": true },
+        "termination_reason": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "nct_id_ClinicalTrial_key": { "type": "KEY", "label": "ClinicalTrial", "properties": ["nct_id"] }
+      }
+    },
+    "n:3": {
+      "label": "Phase",
+      "properties": {
+        "name": { "type": "STRING", "nullable": false, "unique": true },
+        "number": { "type": "INTEGER", "nullable": false }
+      },
+      "constraints": {
+        "name_Phase_key": { "type": "KEY", "label": "Phase", "properties": ["name"] }
+      }
+    },
+    "n:4": {
+      "label": "Protein",
+      "properties": {
+        "id": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false },
+        "uniprot": { "type": "STRING", "nullable": true },
+        "function": { "type": "STRING", "nullable": true },
+        "type": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "id_Protein_key": { "type": "KEY", "label": "Protein", "properties": ["id"] }
+      }
+    },
+    "n:5": {
+      "label": "Disease",
+      "properties": {
+        "id": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false },
+        "icd10": { "type": "STRING", "nullable": true },
+        "prevalence": { "type": "STRING", "nullable": true },
+        "market_size": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "id_Disease_key": { "type": "KEY", "label": "Disease", "properties": ["id"] }
+      }
+    }
+  },
+  "relationships": {
+    "r:0": {
+      "type": "IN_PIPELINE",
+      "from": { "node": "n:0" },
+      "to": { "node": "n:1" }
+    },
+    "r:1": {
+      "type": "TARGETS",
+      "from": { "node": "n:1" },
+      "to": { "node": "n:4" }
+    },
+    "r:2": {
+      "type": "TREATS",
+      "from": { "node": "n:1" },
+      "to": { "node": "n:5" }
+    },
+    "r:3": {
+      "type": "INVESTIGATED_IN",
+      "from": { "node": "n:1" },
+      "to": { "node": "n:2" }
+    },
+    "r:4": {
+      "type": "HAS_PHASE",
+      "from": { "node": "n:2" },
+      "to": { "node": "n:3" }
+    },
+    "r:5": {
+      "type": "FOR_DISEASE",
+      "from": { "node": "n:2" },
+      "to": { "node": "n:5" }
+    }
+  },
+  "mappings": [
+    {
+      "type": "node",
+      "node": "n:0",
+      "table": "companies.csv",
+      "keys": ["id"],
+      "properties": {
+        "id": { "field": "id" },
+        "name": { "field": "name" },
+        "country": { "field": "country" },
+        "market_cap": { "field": "market_cap" },
+        "focus": { "field": "focus" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:1",
+      "table": "drugs.csv",
+      "keys": ["id"],
+      "properties": {
+        "id": { "field": "id" },
+        "name": { "field": "name" },
+        "mechanism": { "field": "mechanism" },
+        "administration": { "field": "administration" },
+        "status": { "field": "status" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:2",
+      "table": "trials.csv",
+      "keys": ["nct_id"],
+      "properties": {
+        "nct_id": { "field": "nct_id" },
+        "title": { "field": "title" },
+        "status": { "field": "status" },
+        "start_date": { "field": "start_date" },
+        "enrollment": { "field": "enrollment" },
+        "termination_reason": { "field": "termination_reason" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:3",
+      "table": "phases.csv",
+      "keys": ["name"],
+      "properties": {
+        "name": { "field": "name" },
+        "number": { "field": "number" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:4",
+      "table": "proteins.csv",
+      "keys": ["id"],
+      "properties": {
+        "id": { "field": "id" },
+        "name": { "field": "name" },
+        "uniprot": { "field": "uniprot" },
+        "function": { "field": "function" },
+        "type": { "field": "type" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:5",
+      "table": "diseases.csv",
+      "keys": ["id"],
+      "properties": {
+        "id": { "field": "id" },
+        "name": { "field": "name" },
+        "icd10": { "field": "icd10" },
+        "prevalence": { "field": "prevalence" },
+        "market_size": { "field": "market_size" }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:0",
+      "table": "drugs.csv",
+      "from": {
+        "node": "n:0",
+        "properties": { "id": { "field": "companyId" } }
+      },
+      "to": {
+        "node": "n:1",
+        "properties": { "id": { "field": "id" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:1",
+      "table": "drugs.csv",
+      "from": {
+        "node": "n:1",
+        "properties": { "id": { "field": "id" } }
+      },
+      "to": {
+        "node": "n:4",
+        "properties": { "id": { "field": "proteinId" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:2",
+      "table": "trials.csv",
+      "from": {
+        "node": "n:1",
+        "properties": { "id": { "field": "drugId" } }
+      },
+      "to": {
+        "node": "n:5",
+        "properties": { "id": { "field": "diseaseId" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:3",
+      "table": "trials.csv",
+      "from": {
+        "node": "n:1",
+        "properties": { "id": { "field": "drugId" } }
+      },
+      "to": {
+        "node": "n:2",
+        "properties": { "nct_id": { "field": "nct_id" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:4",
+      "table": "trials.csv",
+      "from": {
+        "node": "n:2",
+        "properties": { "nct_id": { "field": "nct_id" } }
+      },
+      "to": {
+        "node": "n:3",
+        "properties": { "name": { "field": "phaseId" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:5",
+      "table": "trials.csv",
+      "from": {
+        "node": "n:2",
+        "properties": { "nct_id": { "field": "nct_id" } }
+      },
+      "to": {
+        "node": "n:5",
+        "properties": { "id": { "field": "diseaseId" } }
+      }
+    }
+  ],
+  "tables": {
+    "companies.csv": {
+      "source": "local",
+      "fields": {
+        "id": { "name": "id", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "country": { "name": "country", "type": "string" },
+        "market_cap": { "name": "market_cap", "type": "string" },
+        "focus": { "name": "focus", "type": "string" }
+      }
+    },
+    "drugs.csv": {
+      "source": "local",
+      "fields": {
+        "id": { "name": "id", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "mechanism": { "name": "mechanism", "type": "string" },
+        "administration": { "name": "administration", "type": "string" },
+        "status": { "name": "status", "type": "string" },
+        "companyId": { "name": "companyId", "type": "string" },
+        "proteinId": { "name": "proteinId", "type": "string" }
+      }
+    },
+    "trials.csv": {
+      "source": "local",
+      "fields": {
+        "nct_id": { "name": "nct_id", "type": "string" },
+        "title": { "name": "title", "type": "string" },
+        "status": { "name": "status", "type": "string" },
+        "start_date": { "name": "start_date", "type": "string" },
+        "enrollment": { "name": "enrollment", "type": "string" },
+        "drugId": { "name": "drugId", "type": "string" },
+        "phaseId": { "name": "phaseId", "type": "string" },
+        "diseaseId": { "name": "diseaseId", "type": "string" },
+        "termination_reason": { "name": "termination_reason", "type": "string" }
+      }
+    },
+    "phases.csv": {
+      "source": "local",
+      "fields": {
+        "name": { "name": "name", "type": "string" },
+        "number": { "name": "number", "type": "string" }
+      }
+    },
+    "proteins.csv": {
+      "source": "local",
+      "fields": {
+        "id": { "name": "id", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "uniprot": { "name": "uniprot", "type": "string" },
+        "function": { "name": "function", "type": "string" },
+        "type": { "name": "type", "type": "string" }
+      }
+    },
+    "diseases.csv": {
+      "source": "local",
+      "fields": {
+        "id": { "name": "id", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "icd10": { "name": "icd10", "type": "string" },
+        "prevalence": { "name": "prevalence", "type": "string" },
+        "market_size": { "name": "market_size", "type": "string" }
+      }
+    }
+  },
+  "display": {
+    "nodes": {
+      "n:0": { "x": -300, "y": 0 },
+      "n:1": { "x": 0, "y": 0 },
+      "n:2": { "x": 200, "y": -150 },
+      "n:3": { "x": 400, "y": -150 },
+      "n:4": { "x": 200, "y": 150 },
+      "n:5": { "x": 400, "y": 150 }
+    }
+  }
+}

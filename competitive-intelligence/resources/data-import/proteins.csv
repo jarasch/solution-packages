@@ -1,0 +1,18 @@
+id,name,uniprot,function,type
+BACE1,BACE1,P56817,Beta-secretase enzyme,Enzyme
+AMYLOID,Amyloid-beta,P05067,Peptide fragment,Peptide
+TAU,Tau protein,P10636,Microtubule-associated,Structural protein
+TREM2,TREM2,Q9NZC2,Microglial immune receptor,Receptor
+LRRK2,LRRK2,Q5S007,Leucine-rich repeat kinase 2,Kinase
+ALPHASYN,Alpha-synuclein,P37840,Presynaptic nerve terminal protein,Structural protein
+PD1,PD-1,Q15116,Programmed death receptor 1,Receptor
+PDL1,PD-L1,Q9NZQ7,Programmed death ligand 1,Ligand
+ALK,ALK,Q9UM73,Anaplastic lymphoma kinase,Kinase
+EGFR,EGFR,P00533,Epidermal growth factor receptor,Receptor
+JAK1,JAK1,P23458,Janus kinase 1,Kinase
+IL6R,IL-6R,P08887,Interleukin-6 receptor,Receptor
+IL17A,IL-17A,Q16552,Interleukin-17A,Cytokine
+IL23,IL-23,Q9NPF7,Interleukin-23 subunit alpha,Cytokine
+GLP1R,GLP-1R,P43220,Glucagon-like peptide-1 receptor,Receptor
+GIPR,GIPR,P48546,Glucose-dependent insulinotropic polypeptide receptor,Receptor
+GCGR,GCGR,P47871,Glucagon receptor,Receptor

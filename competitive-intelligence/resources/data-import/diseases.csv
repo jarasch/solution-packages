@@ -1,0 +1,8 @@
+id,name,icd10,prevalence,market_size
+AD,Alzheimer's Disease,G30,6.7M US patients,13B USD
+PD,Parkinson's Disease,G20,1M US patients,5.2B USD
+NSCLC,Non-Small Cell Lung Cancer,C34,238K new US cases/year,22B USD
+RA,Rheumatoid Arthritis,M05,1.3M US patients,27B USD
+MS,Multiple Sclerosis,G35,1M US patients,25B USD
+T2D,Type 2 Diabetes,E11,37M US patients,50B USD
+OB,Obesity,E66,100M US adults,20B USD

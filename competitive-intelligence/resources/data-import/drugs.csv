@@ -1,0 +1,28 @@
+id,name,mechanism,administration,status,companyId,proteinId
+PF-06751979,PF-06751979,BACE1 Inhibitor,Oral,Active,PFIZER,BACE1
+LORLATINIB,Lorlatinib (Lorbrena),ALK/ROS1 Inhibitor,Oral,Approved,PFIZER,ALK
+RG7129,RG7129,BACE1 Inhibitor,Oral,Discontinued,ROCHE,BACE1
+SEMORINEMAB,Semorinemab,Anti-tau antibody,IV infusion,Active,ROCHE,TAU
+ATEZOLIZUMAB,Atezolizumab (Tecentriq),PD-L1 Inhibitor,IV infusion,Approved,ROCHE,PDL1
+SECUKINUMAB,Secukinumab (Cosentyx),IL-17A Inhibitor,Subcutaneous,Approved,NOVARTIS,IL17A
+OFATUMUMAB,Ofatumumab (Kesimpta),Anti-CD20 antibody,Subcutaneous,Approved,NOVARTIS,
+UPADACITINIB,Upadacitinib (Rinvoq),JAK1 Inhibitor,Oral,Approved,ABBVIE,JAK1
+GUSELKUMAB,Guselkumab (Tremfya),IL-23 Inhibitor,Subcutaneous,Approved,JNJ,IL23
+SELTOREXANT,Seltorexant,Orexin-2 receptor antagonist,Oral,Active,JNJ,
+PEMBROLIZUMAB,Pembrolizumab (Keytruda),PD-1 Inhibitor,IV infusion,Approved,MERCK,PD1
+NIVOLUMAB,Nivolumab (Opdivo),PD-1 Inhibitor,IV infusion,Approved,BMS,PD1
+OSIMERTINIB,Osimertinib (Tagrisso),EGFR Inhibitor,Oral,Approved,AZ,EGFR
+MEDI1341,MEDI1341,Anti-alpha-synuclein antibody,IV infusion,Active,AZ,ALPHASYN
+DONANEMAB,Donanemab (Kisunla),Anti-amyloid antibody,IV infusion,Approved,LILLY,AMYLOID
+SARILUMAB,Sarilumab (Kevzara),IL-6R Inhibitor,Subcutaneous,Approved,SANOFI,IL6R
+LECANEMAB,Lecanemab (Leqembi),Anti-amyloid antibody,IV infusion,Approved,BIOGEN,AMYLOID
+LECANEMAB,Lecanemab (Leqembi),Anti-amyloid antibody,IV infusion,Approved,EISAI,AMYLOID
+AL002,AL002,TREM2 agonist antibody,IV infusion,Active,BIOGEN,TREM2
+AL001,AL001,TREM2 agonist antibody,IV infusion,Active,ALECTOR,TREM2
+DNL151,DNL151 (BIIB122),LRRK2 inhibitor,Oral,Active,DENALI,LRRK2
+SEMAGLUTIDE,Semaglutide (Ozempic / Wegovy),GLP-1R Agonist,Subcutaneous,Approved,NOVONORDISK,GLP1R
+LIRAGLUTIDE,Liraglutide (Victoza / Saxenda),GLP-1R Agonist,Subcutaneous,Approved,NOVONORDISK,GLP1R
+TIRZEPATIDE,Tirzepatide (Mounjaro / Zepbound),GLP-1R / GIPR Dual Agonist,Subcutaneous,Approved,LILLY,GIPR
+ORFORGLIPRON,Orforglipron,Oral GLP-1R Agonist,Oral,Active,LILLY,GLP1R
+RETATRUTIDE,Retatrutide,GLP-1R / GIP / Glucagon Triple Agonist,Subcutaneous,Active,LILLY,GLP1R
+CAGRISEMA,CagriSema (Cagrilintide + Semaglutide),Amylin / GLP-1R Combination,Subcutaneous,Active,NOVONORDISK,GLP1R

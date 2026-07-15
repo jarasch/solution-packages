@@ -1,0 +1,14 @@
+comparisonSid,geneSid,logFC,pValue,adjPValue,regulated,significance,data_type
+COMP001,ENSG00000105851,2.5,0.001,0.015,up,significant,transcriptomics
+COMP001,ENSG00000169245,3.2,0.0005,0.008,up,significant,transcriptomics
+COMP001,ENSG00000108932,2.8,0.0008,0.012,up,significant,transcriptomics
+COMP001,ENSG00000163631,-1.5,0.02,0.048,down,significant,transcriptomics
+COMP002,ENSG00000198793,-1.8,0.01,0.045,down,significant,transcriptomics
+COMP002,ENSG00000134108,2.1,0.002,0.018,up,significant,transcriptomics
+COMP002,ENSG00000171408,-2.3,0.0003,0.006,down,significant,transcriptomics
+COMP002,ENSG00000169429,2.9,0.0006,0.01,up,significant,transcriptomics
+COMP003,ENSG00000108932,3.5,0.0001,0.003,up,significant,transcriptomics
+COMP003,ENSG00000105851,1.9,0.004,0.032,up,significant,transcriptomics
+COMP008,ENSG00000105851,2.2,0.0001,0.005,up,significant,meta_analysis
+COMP009,ENSG00000105851,2.5,0.001,0.015,up,significant,transcriptomics
+COMP009,ENSG00000108932,2.8,0.0008,0.012,up,significant,transcriptomics

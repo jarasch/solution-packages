@@ -1,0 +1,551 @@
+{
+  "version": "4.0.0",
+  "nodes": {
+    "n:0": {
+      "label": "Project",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_Project_key": { "type": "KEY", "label": "Project", "properties": ["sid"] }
+      }
+    },
+    "n:1": {
+      "label": "Tissue",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_Tissue_key": { "type": "KEY", "label": "Tissue", "properties": ["sid"] }
+      }
+    },
+    "n:2": {
+      "label": "Disease",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_Disease_key": { "type": "KEY", "label": "Disease", "properties": ["sid"] }
+      }
+    },
+    "n:3": {
+      "label": "EFO",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_EFO_key": { "type": "KEY", "label": "EFO", "properties": ["sid"] }
+      }
+    },
+    "n:4": {
+      "label": "Sample",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false },
+        "condition": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_Sample_key": { "type": "KEY", "label": "Sample", "properties": ["sid"] }
+      }
+    },
+    "n:5": {
+      "label": "Experiment",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "type": { "type": "STRING", "nullable": false },
+        "platform": { "type": "STRING", "nullable": false },
+        "method": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "sid_Experiment_key": { "type": "KEY", "label": "Experiment", "properties": ["sid"] }
+      }
+    },
+    "n:6": {
+      "label": "Comparison",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false },
+        "type": { "type": "STRING", "nullable": false },
+        "analysis_date": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "sid_Comparison_key": { "type": "KEY", "label": "Comparison", "properties": ["sid"] }
+      }
+    },
+    "n:7": {
+      "label": "Gene",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "symbol": { "type": "STRING", "nullable": false },
+        "name": { "type": "STRING", "nullable": false },
+        "source": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_Gene_key": { "type": "KEY", "label": "Gene", "properties": ["sid"] }
+      }
+    },
+    "n:8": {
+      "label": "ID",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "source": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_ID_key": { "type": "KEY", "label": "ID", "properties": ["sid"] }
+      }
+    },
+    "n:9": {
+      "label": "Protein",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false },
+        "source": { "type": "STRING", "nullable": false },
+        "gene_name": { "type": "STRING", "nullable": true }
+      },
+      "constraints": {
+        "sid_Protein_key": { "type": "KEY", "label": "Protein", "properties": ["sid"] }
+      }
+    },
+    "n:10": {
+      "label": "GO",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_GO_key": { "type": "KEY", "label": "GO", "properties": ["sid"] }
+      }
+    },
+    "n:11": {
+      "label": "Pathway",
+      "properties": {
+        "sid": { "type": "STRING", "nullable": false, "unique": true },
+        "name": { "type": "STRING", "nullable": false },
+        "source": { "type": "STRING", "nullable": false }
+      },
+      "constraints": {
+        "sid_Pathway_key": { "type": "KEY", "label": "Pathway", "properties": ["sid"] }
+      }
+    }
+  },
+  "relationships": {
+    "r:0": {
+      "type": "HAS_SAMPLE",
+      "from": { "node": "n:0" },
+      "to": { "node": "n:4" }
+    },
+    "r:1": {
+      "type": "TAKEN_FROM",
+      "from": { "node": "n:4" },
+      "to": { "node": "n:1" }
+    },
+    "r:2": {
+      "type": "MAPPED",
+      "from": { "node": "n:7" },
+      "to": { "node": "n:8" }
+    },
+    "r:3": {
+      "type": "CODES",
+      "from": { "node": "n:7" },
+      "to": { "node": "n:9" }
+    },
+    "r:4": {
+      "type": "FOUND_DIFFERENTIAL",
+      "from": { "node": "n:6" },
+      "to": { "node": "n:7" },
+      "properties": {
+        "logFC": { "type": "FLOAT" },
+        "pValue": { "type": "FLOAT" },
+        "adjPValue": { "type": "FLOAT" },
+        "regulated": { "type": "STRING" },
+        "significance": { "type": "STRING" },
+        "data_type": { "type": "STRING" }
+      }
+    },
+    "r:5": {
+      "type": "FOUND_DIFFERENTIAL",
+      "from": { "node": "n:6" },
+      "to": { "node": "n:9" },
+      "properties": {
+        "logFC": { "type": "FLOAT" },
+        "pValue": { "type": "FLOAT" },
+        "adjPValue": { "type": "FLOAT" },
+        "regulated": { "type": "STRING" },
+        "significance": { "type": "STRING" },
+        "data_type": { "type": "STRING" }
+      }
+    }
+  },
+  "mappings": [
+    {
+      "type": "node",
+      "node": "n:0",
+      "table": "projects.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:1",
+      "table": "tissues.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:2",
+      "table": "diseases.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:3",
+      "table": "phenotypes.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:4",
+      "table": "samples.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" },
+        "condition": { "field": "condition" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:5",
+      "table": "experiments.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "type": { "field": "type" },
+        "platform": { "field": "platform" },
+        "method": { "field": "method" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:6",
+      "table": "comparisons.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" },
+        "type": { "field": "type" },
+        "analysis_date": { "field": "analysis_date" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:7",
+      "table": "genes.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "symbol": { "field": "symbol" },
+        "name": { "field": "name" },
+        "source": { "field": "source" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:8",
+      "table": "gene_ids.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "source": { "field": "source" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:9",
+      "table": "proteins.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" },
+        "source": { "field": "source" },
+        "gene_name": { "field": "gene_name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:10",
+      "table": "go_terms.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" }
+      }
+    },
+    {
+      "type": "node",
+      "node": "n:11",
+      "table": "pathways.csv",
+      "keys": ["sid"],
+      "properties": {
+        "sid": { "field": "sid" },
+        "name": { "field": "name" },
+        "source": { "field": "source" }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:0",
+      "table": "samples.csv",
+      "from": {
+        "node": "n:0",
+        "properties": { "sid": { "field": "projectSid" } }
+      },
+      "to": {
+        "node": "n:4",
+        "properties": { "sid": { "field": "sid" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:1",
+      "table": "samples.csv",
+      "from": {
+        "node": "n:4",
+        "properties": { "sid": { "field": "sid" } }
+      },
+      "to": {
+        "node": "n:1",
+        "properties": { "sid": { "field": "tissueSid" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:2",
+      "table": "gene_ids.csv",
+      "from": {
+        "node": "n:7",
+        "properties": { "sid": { "field": "geneSid" } }
+      },
+      "to": {
+        "node": "n:8",
+        "properties": { "sid": { "field": "sid" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:3",
+      "table": "proteins.csv",
+      "from": {
+        "node": "n:7",
+        "properties": { "sid": { "field": "geneSid" } }
+      },
+      "to": {
+        "node": "n:9",
+        "properties": { "sid": { "field": "sid" } }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:4",
+      "table": "differential_genes.csv",
+      "from": {
+        "node": "n:6",
+        "properties": { "sid": { "field": "comparisonSid" } }
+      },
+      "to": {
+        "node": "n:7",
+        "properties": { "sid": { "field": "geneSid" } }
+      },
+      "properties": {
+        "logFC": { "field": "logFC" },
+        "pValue": { "field": "pValue" },
+        "adjPValue": { "field": "adjPValue" },
+        "regulated": { "field": "regulated" },
+        "significance": { "field": "significance" },
+        "data_type": { "field": "data_type" }
+      }
+    },
+    {
+      "type": "relationship",
+      "relationship": "r:5",
+      "table": "differential_proteins.csv",
+      "from": {
+        "node": "n:6",
+        "properties": { "sid": { "field": "comparisonSid" } }
+      },
+      "to": {
+        "node": "n:9",
+        "properties": { "sid": { "field": "proteinSid" } }
+      },
+      "properties": {
+        "logFC": { "field": "logFC" },
+        "pValue": { "field": "pValue" },
+        "adjPValue": { "field": "adjPValue" },
+        "regulated": { "field": "regulated" },
+        "significance": { "field": "significance" },
+        "data_type": { "field": "data_type" }
+      }
+    }
+  ],
+  "tables": {
+    "projects.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "tissues.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "diseases.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "phenotypes.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "samples.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "condition": { "name": "condition", "type": "string" },
+        "projectSid": { "name": "projectSid", "type": "string" },
+        "tissueSid": { "name": "tissueSid", "type": "string" }
+      }
+    },
+    "experiments.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "type": { "name": "type", "type": "string" },
+        "platform": { "name": "platform", "type": "string" },
+        "method": { "name": "method", "type": "string" }
+      }
+    },
+    "comparisons.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "type": { "name": "type", "type": "string" },
+        "analysis_date": { "name": "analysis_date", "type": "string" }
+      }
+    },
+    "genes.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "symbol": { "name": "symbol", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "source": { "name": "source", "type": "string" }
+      }
+    },
+    "gene_ids.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "source": { "name": "source", "type": "string" },
+        "geneSid": { "name": "geneSid", "type": "string" }
+      }
+    },
+    "proteins.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "source": { "name": "source", "type": "string" },
+        "gene_name": { "name": "gene_name", "type": "string" },
+        "geneSid": { "name": "geneSid", "type": "string" }
+      }
+    },
+    "go_terms.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" }
+      }
+    },
+    "pathways.csv": {
+      "source": "local",
+      "fields": {
+        "sid": { "name": "sid", "type": "string" },
+        "name": { "name": "name", "type": "string" },
+        "source": { "name": "source", "type": "string" }
+      }
+    },
+    "differential_genes.csv": {
+      "source": "local",
+      "fields": {
+        "comparisonSid": { "name": "comparisonSid", "type": "string" },
+        "geneSid": { "name": "geneSid", "type": "string" },
+        "logFC": { "name": "logFC", "type": "string" },
+        "pValue": { "name": "pValue", "type": "string" },
+        "adjPValue": { "name": "adjPValue", "type": "string" },
+        "regulated": { "name": "regulated", "type": "string" },
+        "significance": { "name": "significance", "type": "string" },
+        "data_type": { "name": "data_type", "type": "string" }
+      }
+    },
+    "differential_proteins.csv": {
+      "source": "local",
+      "fields": {
+        "comparisonSid": { "name": "comparisonSid", "type": "string" },
+        "proteinSid": { "name": "proteinSid", "type": "string" },
+        "logFC": { "name": "logFC", "type": "string" },
+        "pValue": { "name": "pValue", "type": "string" },
+        "adjPValue": { "name": "adjPValue", "type": "string" },
+        "regulated": { "name": "regulated", "type": "string" },
+        "significance": { "name": "significance", "type": "string" },
+        "data_type": { "name": "data_type", "type": "string" }
+      }
+    }
+  },
+  "display": {
+    "nodes": {
+      "n:0":  { "x": -400, "y": -200 },
+      "n:1":  { "x":    0, "y": -300 },
+      "n:2":  { "x":  400, "y": -200 },
+      "n:3":  { "x":  200, "y": -350 },
+      "n:4":  { "x": -200, "y": -100 },
+      "n:5":  { "x": -400, "y":    0 },
+      "n:6":  { "x":    0, "y":    0 },
+      "n:7":  { "x":  200, "y":  100 },
+      "n:8":  { "x":  400, "y":  200 },
+      "n:9":  { "x":    0, "y":  200 },
+      "n:10": { "x": -200, "y":  300 },
+      "n:11": { "x":  200, "y":  350 }
+    }
+  }
+}

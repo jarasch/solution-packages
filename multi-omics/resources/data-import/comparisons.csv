@@ -1,0 +1,8 @@
+sid,name,type,analysis_date
+COMP001,NAFLD vs Control (Liver),disease_vs_control,2024-01-15
+COMP002,T2D vs Control (Pancreas),disease_vs_control,2024-01-20
+COMP003,Metabolic Syndrome vs Control (Adipose),disease_vs_control,2024-02-01
+COMP004,NAFLD Liver vs T2D Pancreas,cross_tissue_disease,2024-02-10
+COMP006,Insulin Resistant vs Non-Resistant,phenotype_stratified,2024-02-20
+COMP008,Pan-Metabolic Disease Signature,meta_analysis,2024-03-05
+COMP009,Multi-omics NAFLD Integration,multi_omics_integration,2024-03-10
